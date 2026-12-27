@@ -1,8 +1,15 @@
 # Human Tetris
 
-Human Tetris es un juego de posturas corporales para navegador: aparece una figura geométrica y tienes unos segundos para colocar tu cuerpo dentro de su silueta. La cámara, cuando se usa, se procesa localmente en el navegador con MediaPipe Pose Landmarker.
+Human Tetris transforma la imitación de siluetas corporales en una experiencia interactiva: el usuario reproduce figuras geométricas y recibe una puntuación basada en la similitud de sus articulaciones con una plantilla.
 
-> Estado actual: MVP funcional. El modo replay permite probar la experiencia y el scoring sin cámara ni permisos; la cámara real usa Pose Landmarker en un Web Worker.
+## Valor técnico
+
+- Normalización de pose por centro corporal y escala, tolerancia de orientación y control de confianza.
+- Comparación de proporciones y ángulos articulares con desglose por grupo corporal.
+- Dificultad progresiva, gestión de rondas y feedback visual.
+- Separación entre inferencia en Worker, lógica de puntuación y renderizado Canvas 2D.
+
+**Stack:** TypeScript, MediaPipe Pose Landmarker, Vite y Vitest.
 
 ## Ejecutar
 
@@ -32,7 +39,7 @@ npm run preview
 4. Durante la preparación observa la silueta; cuando empieza la validación, encaja hombros, codos, caderas, rodillas y tobillos.
 5. El resultado muestra qué grupos articulares redujeron la puntuación y cuál es la corrección sugerida.
 
-También puedes usar `Replay` para reproducir landmarks de prueba o `Mock` para inspeccionar el loop visual sin cámara. El modo práctica elimina el límite de tiempo.
+`Replay` reproduce landmarks de prueba y `Mock` permite inspeccionar el ciclo visual. El modo práctica elimina el límite de tiempo.
 
 ## Arquitectura
 
@@ -66,7 +73,7 @@ El panel de ajustes permite cambiar tiempo, dificultad, tolerancia, espejo, sens
 - Pose Landmarker está optimizado para una persona. Más de una persona puede producir una selección ambigua.
 - Oclusiones grandes, contraluz y fondos muy oscuros degradan la confianza.
 - La detección depende del navegador, GPU disponible y distancia a la cámara.
-- El modo replay es una fixture declarada, no una prueba de tracking real.
+- Las métricas de Replay corresponden a secuencias de prueba; consulta [PROJECT_STATUS.md](PROJECT_STATUS.md) para el alcance de la validación.
 
 ## Prueba manual reproducible
 
